@@ -1,0 +1,84 @@
+[
+  {
+    "id": "demo-manufacturing",
+    "name": "南京某智能制造有限公司",
+    "category": "制造业企业",
+    "industry": "智能制造",
+    "region": "南京市栖霞区（演示）",
+    "address": "栖霞产业示范区临江智造园 8 号（虚构地址）",
+    "longitude": 118.90940,
+    "latitude": 32.14018,
+    "introduction": "面向装备制造与电子装配行业，提供工业机器人、自动化产线和精密加工部件，覆盖设备研发、系统集成与交付运维。",
+    "establishedAt": "2016 年 6 月",
+    "businessScope": "工业机器人及自动化装备研发、生产与集成，精密零部件加工，工业软件及技术服务。",
+    "mainBusiness": "工业机器人工作站、柔性自动化产线、精密零部件加工。",
+    "size": "中型企业（模拟）",
+    "products": [
+      {
+        "id": "robot", "name": "工业机器人", "category": "智能装备",
+        "description": "六轴工业机器人与末端执行器组合，支持工位联动和柔性换线。",
+        "specifications": { "轴数": "6 轴", "额定负载": "12 kg（示例）", "重复定位精度": "±0.05 mm（示例）" },
+        "usage": "物料搬运、精密装配以及自动上下料。", "image": "products/robot.webp"
+      },
+      {
+        "id": "automation", "name": "自动化生产设备", "category": "系统集成",
+        "description": "模块化自动化单元，集成输送、工业控制、安全防护和质量采集。",
+        "specifications": { "控制架构": "PLC + 工业以太网", "配置方式": "按工位选配输送、检测及分选模块" },
+        "usage": "电子部件装配、生产节拍控制和质量追溯。", "image": "products/automation.webp"
+      },
+      {
+        "id": "parts", "name": "精密零部件", "category": "精密加工",
+        "description": "面向设备制造的法兰、轴套和定位件，支持小批量定制。",
+        "specifications": { "典型材料": "不锈钢、铝合金", "加工方式": "数控车削、精密铣削" },
+        "usage": "应用于机器人末端、自动化夹具和精密传动机构。", "image": "products/parts.webp"
+      }
+    ],
+    "technicalNeeds": [
+      {
+        "id": "vision", "title": "机器视觉检测技术", "field": "工业视觉与质量检测",
+        "description": "希望通过机器视觉实现工业生产线产品外观缺陷的自动识别。",
+        "technicalDifficulty": "金属表面强反光，微小缺陷样本偏少，产线光照变化对识别稳定性有影响。",
+        "expectedGoal": "形成可接入现有产线的检测工位，支持缺陷标注、图像追溯及样件验证。",
+        "cooperationModes": ["联合研发", "样机验证"], "status": "待对接"
+      },
+      {
+        "id": "machining", "title": "精密加工工艺优化", "field": "智能加工与测量",
+        "description": "优化薄壁金属件的加工流程与检测策略。",
+        "technicalDifficulty": "装夹变形与刀具磨损影响尺寸一致性。",
+        "expectedGoal": "完成典型零件的工艺对比验证，并形成可复用的工艺参数。",
+        "cooperationModes": ["工艺咨询", "联合试验"], "status": "待对接"
+      }
+    ],
+    "procurementNeeds": [
+      { "id": "sensors", "productName": "精密传感器", "category": "工业传感", "specifications": "适配工业现场接口，量程与精度待样件测试确定", "quantity": null, "unit": "件", "cycle": null, "description": "用于位移测量、工位定位与过程监测。", "status": "调研中" },
+      { "id": "controllers", "productName": "工业控制器", "category": "工业控制", "specifications": "支持工业以太网、模块化 I/O 与现场总线", "quantity": null, "unit": "台", "cycle": null, "description": "用于自动化单元调度和信号采集。", "status": "待对接" }
+    ],
+    "cooperation": {
+      "willingToCooperate": true,
+      "directions": ["机器视觉", "精密加工", "智能装备"],
+      "modes": ["产学研联合攻关", "场景验证", "技术咨询"],
+      "previousProjects": ["生产线外观检测样机联合验证（模拟案例）"],
+      "desiredResources": ["工业视觉算法团队", "精密测量实验室", "先进制造工艺专家"]
+    },
+    "relatedResources": [
+      { "type": "上游供应商", "items": ["示例工业传感器供应商"] },
+      { "type": "下游客户", "items": ["示例精密装备集成商"] },
+      { "type": "关联专利", "items": ["一种模块化柔性装配工作站（示例条目）"] },
+      { "type": "高校科研团队", "items": ["工业视觉与智能感知方向团队（示例）"] },
+      { "type": "科研仪器设备", "items": ["三坐标测量仪（示例）"] }
+    ],
+    "dataSource": "平台演示模拟数据",
+    "updatedAt": "2026-12-08"
+  },
+  { "id": "maker-02", "name": "南京某精密装备有限公司", "category": "制造业企业", "industry": "智能制造", "region": "新港产业片区（演示）", "longitude": 118.88456, "latitude": 32.1373, "introduction": "面向装备生产线的精密机构研发与装配。", "dataSource": "平台演示模拟数据", "updatedAt": "2026-12-08" },
+  { "id": "maker-03", "name": "南京某自动化科技有限公司", "category": "制造业企业", "industry": "智能制造", "region": "东部装备产业园（演示）", "longitude": 118.963, "latitude": 32.1472, "introduction": "提供自动化工作站和产线集成服务。", "dataSource": "平台演示模拟数据", "updatedAt": "2026-12-08" },
+  { "id": "chip-01", "name": "南京某微电子科技有限公司", "category": "科技型企业", "industry": "电子信息", "region": "临江智造园（演示）", "longitude": 118.89887, "latitude": 32.1517, "introduction": "从事工业级电子模组研发与测试。", "dataSource": "平台演示模拟数据", "updatedAt": "2026-12-08" },
+  { "id": "chip-02", "name": "南京某集成电路有限公司", "category": "科技型企业", "industry": "电子信息", "region": "仙林科创片区（演示）", "longitude": 118.93968, "latitude": 32.11975, "introduction": "提供集成电路设计与应用支持。", "dataSource": "平台演示模拟数据", "updatedAt": "2026-12-08" },
+  { "id": "energy-01", "name": "南京某新能源科技有限公司", "category": "制造业企业", "industry": "新能源", "region": "新港产业片区（演示）", "longitude": 118.87184, "latitude": 32.12065, "introduction": "研发分布式储能设备和配套管理系统。", "dataSource": "平台演示模拟数据", "updatedAt": "2026-12-08" },
+  { "id": "energy-02", "name": "南京某储能技术有限公司", "category": "科技型企业", "industry": "新能源", "region": "南京市栖霞区（演示）", "longitude": 118.9174, "latitude": 32.1627, "introduction": "开展储能控制系统与电池监测方案研发。", "dataSource": "平台演示模拟数据", "updatedAt": "2026-12-08" },
+  { "id": "material-01", "name": "南京某先进材料有限公司", "category": "制造业企业", "industry": "新材料", "region": "紫东材料产业园（演示）", "longitude": 118.963, "latitude": 32.1319, "introduction": "从事复合材料加工与应用评价。", "dataSource": "平台演示模拟数据", "updatedAt": "2026-12-08" },
+  { "id": "material-02", "name": "南京某功能材料有限公司", "category": "制造业企业", "industry": "新材料", "region": "北岸制造片区（演示）", "longitude": 118.87502, "latitude": 32.167, "introduction": "从事功能薄膜与高分子材料研发。", "dataSource": "平台演示模拟数据", "updatedAt": "2026-12-08" },
+  { "id": "bio-01", "name": "南京某生物技术有限公司", "category": "科技型企业", "industry": "生物医药", "region": "滨江健康产业园（演示）", "longitude": 118.9418, "latitude": 32.14765, "introduction": "从事生物技术服务与检测技术研究。", "dataSource": "平台演示模拟数据", "updatedAt": "2026-12-08" },
+  { "id": "ai-01", "name": "南京某工业智能有限公司", "category": "科技型企业", "industry": "人工智能", "region": "仙林科创片区（演示）", "longitude": 118.91848, "latitude": 32.1247, "introduction": "提供工厂设备数据分析与工业软件服务。", "dataSource": "平台演示模拟数据", "updatedAt": "2026-12-08" },
+  { "id": "ai-02", "name": "南京某智能感知有限公司", "category": "科技型企业", "industry": "人工智能", "region": "栖霞科创走廊（演示）", "longitude": 118.98526, "latitude": 32.15125, "introduction": "研发工业传感数据采集与质量分析工具。", "dataSource": "平台演示模拟数据", "updatedAt": "2026-12-08" }
+]

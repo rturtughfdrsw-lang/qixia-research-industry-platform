@@ -1,0 +1,235 @@
+erDiagram
+    %% 第一版送审。列出关系所需的键，全部核心字段与条件唯一性见 02。
+    %% v_company_primary_location 为逻辑投影。独立隐藏的地点不暴露给请求方。
+    %% indicator_value 三个主体外键恰一非空。团队所属院系须与团队归属单位一致。
+    %% 授权范围若指定地点或联系人，必须归属签署企业。audit_log 对象引用为历史快照标识。
+    %% ID 指向特定版本的字典条目。需求不强制填技术码，成对采集时保存同一 pair_id。
+    org_company {
+        bigint company_id PK
+        string credit_code
+        string credit_code_status
+        string company_name
+        bigint source_id FK
+        string review_status
+        int record_version
+    }
+    org_location {
+        bigint location_id PK
+        bigint company_id FK
+        bigint source_id FK
+        bigint geocoding_source_id FK
+        string location_type
+        boolean is_primary
+        string coordinate_system
+        string coordinate_status
+        string review_status
+    }
+    org_contact {
+        bigint contact_id PK
+        bigint company_id FK
+        bigint source_id FK
+        bytea name_ciphertext
+        bytea phone_ciphertext
+        bytea email_ciphertext
+        string review_status
+    }
+    v_company_primary_location {
+        bigint company_id PK, FK
+        bigint location_id FK, UK
+    }
+    org_alias {
+        bigint alias_id PK
+        bigint company_id FK
+        string alias_name
+        date valid_from
+    }
+    company_product {
+        bigint product_id PK
+        bigint company_id FK
+        string product_name
+    }
+    dict_chain {
+        bigint chain_version_id PK
+        string chain_code
+        string dict_version
+    }
+    dict_chain_node {
+        bigint node_version_id PK
+        bigint chain_version_id FK
+        string node_code
+        string dict_version
+    }
+    company_chain_node {
+        bigint association_id PK
+        bigint company_id FK
+        bigint node_version_id FK
+        boolean is_primary
+        date valid_from
+    }
+    demand {
+        bigint demand_id PK
+        bigint company_id FK
+        string title
+    }
+    visit {
+        bigint visit_id PK
+        bigint company_id FK
+        bigint batch_id FK
+    }
+    trade_summary {
+        bigint summary_id PK
+        bigint company_id FK
+        bigint source_id FK
+        string direction
+        string period
+        string amount_band
+    }
+    authorization {
+        bigint authorization_id PK
+        bigint company_id FK
+        string authorization_level
+        timestamptz withdrawn_at
+    }
+    authorization_scope {
+        bigint scope_id PK
+        bigint authorization_id FK
+        bigint contact_id FK
+        bigint location_id FK
+        string field_scope
+        string purpose
+    }
+    import_batch {
+        bigint batch_id PK
+        string file_hash
+    }
+    data_source {
+        bigint source_id PK
+        bigint batch_id FK
+        string source_type
+        timestamptz collected_at
+    }
+    audit_log {
+        bigint event_id PK
+        bigint actor_id FK
+        string object_type
+        string object_ref
+        string action
+    }
+    app_user {
+        bigint id PK
+    }
+    univ_org {
+        bigint univ_org_id PK
+        string org_type
+    }
+    univ_department {
+        bigint department_id PK
+        bigint univ_org_id FK
+    }
+    univ_team {
+        bigint team_id PK
+        bigint univ_org_id FK
+        bigint department_id FK
+    }
+    achievement {
+        bigint achievement_id PK
+        bigint team_id FK
+    }
+    equipment {
+        bigint equipment_id PK
+        bigint univ_org_id FK
+    }
+    patent {
+        bigint patent_id PK
+        string publication_ref
+    }
+    company_patent {
+        bigint holding_id PK
+        bigint company_id FK
+        bigint patent_id FK
+        date valid_from
+    }
+    univ_patent {
+        bigint holding_id PK
+        bigint univ_org_id FK
+        bigint patent_id FK
+        date valid_from
+    }
+    achievement_patent {
+        bigint achievement_id PK, FK
+        bigint patent_id PK, FK
+    }
+    dict_tech_code {
+        bigint tech_version_id PK
+        string tech_code
+        string dict_version
+    }
+    dict_app_code {
+        bigint app_version_id PK
+        string app_code
+        string dict_version
+    }
+    demand_code_pair {
+        bigint pair_id PK
+        bigint demand_id FK
+        bigint tech_version_id FK
+        bigint app_version_id FK
+        boolean is_primary
+    }
+    indicator_def {
+        bigint definition_id PK
+        string indicator_code
+        string definition_version
+    }
+    indicator_value {
+        bigint value_id PK
+        bigint definition_id FK
+        bigint source_id FK
+        bigint company_id FK
+        bigint team_id FK
+        bigint achievement_id FK
+        int revision_no
+    }
+    org_company ||--o{ org_location : "拥有地点"
+    org_company ||--o{ org_contact : "对接人员"
+    org_company ||..o| v_company_primary_location : "派生一个当前主地点"
+    org_location ||..o| v_company_primary_location : "在用且主要"
+    org_company ||--o{ org_alias : "曾用或别名"
+    org_company ||--o{ company_product : "提供产品"
+    org_company ||--o{ company_chain_node : "参与环节"
+    dict_chain ||--o{ dict_chain_node : "同版本内包含"
+    dict_chain_node ||--o{ company_chain_node : "接受企业归属"
+    org_company ||--o{ demand : "提交需求"
+    org_company ||--o{ visit : "接受走访"
+    import_batch |o--o{ visit : "可随批次归集"
+    org_company ||--o{ trade_summary : "期间分类汇总"
+    data_source ||--o{ trade_summary : "提供汇总证据"
+    org_company ||--o{ authorization : "签署授权"
+    authorization ||--o{ authorization_scope : "约束用途与字段"
+    org_contact |o--o{ authorization_scope : "可限定某联系人"
+    org_location |o--o{ authorization_scope : "可限定某地点"
+    import_batch |o--o{ data_source : "接入材料"
+    data_source ||--o{ org_company : "主档主要证据"
+    data_source ||--o{ org_contact : "联系人主要证据"
+    data_source ||--o{ org_location : "地点主要证据"
+    data_source |o--o{ org_location : "另可记录定位证据"
+    app_user |o--o{ audit_log : "操作人或另记系统任务"
+    univ_org ||--o{ univ_department : "设院系"
+    univ_org ||--o{ univ_team : "归属单位"
+    univ_department |o--o{ univ_team : "可有隶属院系"
+    univ_team ||--o{ achievement : "牵头成果"
+    univ_org ||--o{ equipment : "拥有设备"
+    org_company ||--o{ company_patent : "企业权属"
+    patent ||--o{ company_patent : "企业权利记录"
+    univ_org ||--o{ univ_patent : "科研单位权属"
+    patent ||--o{ univ_patent : "机构权利记录"
+    achievement ||--o{ achievement_patent : "关联专利"
+    patent ||--o{ achievement_patent : "支撑成果"
+    demand ||--o{ demand_code_pair : "应用及可选技术"
+    dict_app_code ||--o{ demand_code_pair : "组合中的应用"
+    dict_tech_code |o--o{ demand_code_pair : "已判定的技术"
+    indicator_def ||--o{ indicator_value : "引用精确定义版本"
+    data_source ||--o{ indicator_value : "逐事实证据"
+    org_company |o--o{ indicator_value : "备选事实主体"
+    univ_team |o--o{ indicator_value : "备选事实主体"
+    achievement |o--o{ indicator_value : "备选事实主体"
